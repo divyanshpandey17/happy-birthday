@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffeaf4, #ffe0f0);
+  text-align: center;
+}
+
+h1 {
+  margin-top: 40px;
+  color: #ff4d88;
+  font-weight: 600;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+.heart-btn {
+  width: 90px;
+  height: 90px;
+  background: #ff4d6d;
+  position: relative;
+  transform: rotate(-45deg);
+  margin: 30px;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.heart-btn:before,
+.heart-btn:after {
+  content: "";
+  width: 90px;
+  height: 90px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart-btn:before {
+  top: -45px;
+  left: 0;
+}
+
+.heart-btn:after {
+  left: 45px;
+  top: 0;
+}
+
+.heart-btn:hover {
+  transform: rotate(-45deg) scale(1.1);
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background: #ff99c8;
+  color: white;
+  font-size: 14px;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { bottom: -100px; opacity: 0; }
+  20% { opacity: 1; }
+  100% { bottom: 100vh; opacity: 0; }
+}
+
+.floating-heart {
+  position: absolute;
+  color: rgba(255, 0, 100, 0.3);
+  font-size: 20px;
+  animation: floatHeart 10s linear infinite;
+}
+
+@keyframes floatHeart {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Baby..✨</h1>
+<p style="color:#ff6699;">Click the hearts... but carefully 💘</p>
+
+<div class="container">
+  <div class="heart-btn" onclick="showBalloon()"></div>
+  <div class="heart-btn" onclick="showBalloon()"></div>
+  <div class="heart-btn" onclick="playMusic()"></div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const messages = [
+  "You make ordinary days feel special 💕",
+  "Some people are sunshine in human form ☀️",
+  "I hope this year brings you everything you deserve 🎂",
+  "You smile... and the world upgrades ✨",
+  "Not saying you're magic... but evidence suggests otherwise 😉",
+  "Being around you feels like a plot twist in a good way 💖",
+  "You make everything brighter just by being you 🌸",
+  "You deserve calm love and wild happiness 💕",
+  "Some people feel like home… you’re one of them 💫",
+  "You smile and the world upgrades 😌",
+  "If birthdays had rankings… yours would be legendary 🎂",
+  "You carry sunshine without even trying ☀️",
+  "You’re proof that elegance exists in human form 🌷",
+  "The universe did a soft flex when it made you ✨",
+  "Your laugh deserves its own soundtrack 🎶",
+  "You glow differently. It’s noticeable 😌",
+  "Being around you feels like a lucky coincidence 💫",
+  "You make ordinary days feel like highlights ✨",
+  "You deserve soft mornings and loud laughter 💕",
+  "You radiate something I don’t have a word for yet ✨",
+  "There’s something effortlessly special about you 😌"
+];
+
+// 💌 Special Romantic Message
+const specialMessage = `
+I don’t say this loudly…
+
+but I genuinely admire you.
+
+The way you exist.
+The way you smile.
+The way you make simple moments feel special.
+
+I’m really, really glad you were born. 💖
+`;
+
+function showBalloon() {
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.innerText = messages[Math.floor(Math.random() * messages.length)];
+  balloon.style.left = Math.random() * 80 + "vw";
+  document.body.appendChild(balloon);
+
+  setTimeout(() => {
+    balloon.remove();
+  }, 6000);
+}
+
+// 🎵 Middle heart special function
+function playMusic() {
+  document.getElementById("bgMusic").play();
+
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.innerText = specialMessage;
+  balloon.style.left = "50%";
+  balloon.style.transform = "translateX(-50%)";
+  balloon.style.fontSize = "18px";
+  balloon.style.padding = "20px 30px";
+  balloon.style.borderRadius = "25px";
+  balloon.style.background = "linear-gradient(45deg, #ff4d6d, #ff99c8)";
+  balloon.style.whiteSpace = "pre-line";
+  balloon.style.boxShadow = "0 0 25px rgba(255,0,120,0.5)";
+
+  document.body.appendChild(balloon);
+
+  setTimeout(() => {
+    balloon.remove();
+  }, 8000);
+}
+
+// Floating background hearts
+for (let i = 0; i < 20; i++) {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 10) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
